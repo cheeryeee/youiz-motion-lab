@@ -63,7 +63,7 @@ function createDepth(width=1280,height=720){
    move=u=>{let q=sm(u*1.43);cam.position.set(3*(1-q),2*(1-q),9.8+1.6*q);cam.lookAt(0,0,0);groups.forEach((g,i)=>{g.position.set(13*(1-sm((u+.23-.14*i)*3)),1.55*(1-i),.06);})}
   }
  }
- return function(n,u,text,color='#ffa82e'){let k=[n,text,color].join('|');if(k!==index){build(n,text,color);index=k}move(u);renderer.render(scene,cam);return renderer.domElement}
+ return function(n,u,text,color='#ffa82e',useOrbit=false){let k=[n,text,color].join('|');if(k!==index){build(n,text,color);index=k}move(useOrbit?1:u);if(useOrbit){const m=orbit(u*2.4);cam.position.lerpVectors(new T.Vector3(.3,1.55,3.8),cam.position.clone(),m.mix);cam.position.add(new T.Vector3(m.dx,m.dy,m.dz));cam.lookAt(0,.08,0);cam.rotateZ(m.roll)}renderer.render(scene,cam);return renderer.domElement}
 }
 
 
