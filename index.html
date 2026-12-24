@@ -6,7 +6,7 @@
 <h1>动效实验室 <i> / 01 — 19</i></h1>
 <section><article><canvas id="stage" width="1280" height="720"></canvas><div class="row"><button id="play">暂停</button><input aria-label="时间轴" id="seek" type="range" min="0" max="2400" step="1" value="0"><output id="time"></output><button id="again">重播</button></div></article>
 <aside><nav id="menu"></nav><label for="copy">演示文字</label><input id="copy" maxlength="16" value="为什么是它？"><div class="row"><span>强调色</span><input type="color" id="color" value="#ffcf32"><span>速度</span><select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></div><p id="note"></p></aside></section>
-<footer>YOUIZ / CANVAS PREVIEW<a href="https://github.com/cheeryeee/youiz-motion-lab/blob/main/motion.py">Python 组件源码 ↗</a></footer>
+<p><a href=shouzhuo-transition.html>20 / Photo Relay</a></p><footer>YOUIZ / CANVAS PREVIEW<a href="https://github.com/cheeryeee/youiz-motion-lab/blob/main/motion.py">Python 组件源码 ↗</a></footer>
 <script src="three.min.js"></script><script src="depth.js"></script><script src="orbit-v1.js"></script><script src="relay-preview.js"></script><script>
 const el=id=>document.getElementById(id),ctx=el('stage').getContext('2d'),buttons=['重点划线','实物拼贴','倾斜标签','纸面与网点'],desc=['标题先落位，色条延迟 80 毫秒从左往右划过。','纸盒从画面下方抬起，缩放、转动后缓慢推近。','标签压在图形上方，前快后慢地落位。','拖动时间轴，比较浅色纸纹与深蓝网点。'];let mode=0,t=0,run=true,last=performance.now();
 function restart(){t=0;run=true;el('play').textContent='暂停'}
