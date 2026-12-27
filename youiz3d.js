@@ -1,8 +1,36 @@
 // Youiz3D 1.0 | THREE r160 | model factory, no renderer or animation loop
 (function(api){
  const names=["重点划线","实物拼贴","倾斜标签","纸面与网点","双图巡览","资料墙拉远","前景遮挡","环形聚焦","镜头让位","沿线追踪","胶片推进","证据放大","3D清单推镜","3D灯环转台","3D机械键","3D档案展开","3D分层榜单","守拙弧线拉远","守拙推拉过切","入槽点亮","照片接景","抽屉散键","图纸坐标系","像素手框选","中英文替换","荧光底板强调","胶片牵引","立体字母拼装","透明磁带盒翻盖","VHS 双卷轴","像素手推动实体","圆屏穿越","镜筒伸缩","光圈叶片开合","机械按键回弹","磁带出仓","微距穿孔","CRT 工位阵列","高速倒飞","漂浮纸张","实景退成照片","摄影工作台","多角度参考图","图纸分层爆炸","抽绳收口","角色拉扯反馈","能量粒子喷发","空间胶片飞舞","玻璃破口","线稿实体转化","胶片案例展示","价格换算卡","双照片对比板","图片色彩提取","透明色片叠合","活页本翻页","榜单框选放大","日历时间推进"];
+const cards=[
+ ['热敏出纸','178–180','票据从槽口下送，条码先露，合计随后出现'],['路径盖印','19.6–21.6','印台逐格移动，接触后留下标记'],['翻牌计时','31.6–32.4','分位翻落，末位最后锁定'],['分段进度','32.8–34','逐格点亮，尾格延迟'],['表针过载','39–40.6','指针越界，裂纹从受力点展开'],['落盘成塔','41–44.8','软盘逐层落下，保留错位'],['芯片换芯','62–64','旧芯离座，新芯旋入触点'],['指令换挡','108–110','拨杆横扫，快推切换至慢推'],['流水线压印','124–126','空片进站，压头抬起后送出成品'],['售货机落货','134–136','购入键压下，中列商品落入取货口'],['索引分层','138–140','标签依次升起，抽屉前挡遮住底部'],['卷纸铺开','147–149','纸卷沿轨道滚动，露出排版']
+];
+names.push(...cards.map(a=>a[0]));
+function bench(id,q,text,A,emit){
+ const K='#191d21',W='#f8f8f3',S='#9ba4a9',D='#424951',P=Math.PI;
+ const e=(a,b)=>{let x=Math.max(0,Math.min(1,(q-a)/(b-a)));return x*x*(3-2*x)},u=e(.06,.88);
+ const B=(x,y,w,h,c,z=0,d=.1,r=0)=>emit('b',x,y,w,h,c,z,d,r),C=(x,y,r,c,z,d=.1,a=0)=>emit('c',x,y,2*r,2*r,c,z,d,a),L=(s,x,y,w,h,c=K,z=.7)=>emit('t',x,y,w,h,c,z,0,0,s);
+ const line=(x,y,X,Y,c,z,w=.04)=>B((x+X)/2,(y+Y)/2,Math.max(.001,Math.hypot(X-x,Y-y)),w,c,z,.035,Math.atan2(Y-y,X-x));
+ const arr=(n,f)=>{for(let i=0;i<n;i++)f(i)};
+ function panel(w,h){B(0,0,w,h,W,-.35,.55);arr(4,i=>{let x=(i%2-.5)*(w-.32),y=(i<2?1:-1)*(h/2-.16);C(x,y,.068,S,0);B(x,y,.09,.013,K,.064,.01,.7)})}
+ if(id===59||id===70){let roll=id===70,y=1.65-3.7*u;
+ B(0,(2+y)/2,3.25,2-y,W,0,.045);arr(15,i=>{let Y=roll?1.75-i*.22:y+.23+i*.22;B(0,Y,2.72-i%3*.23,.04,K,(roll?Y<y:Y>2)?-1:.05,.02);});
+ if(roll){B(0,y,3.55,.56,S,.38,.53);B(0,y+.08,3.56,.26,W,.66);arr(2,i=>{C(i?1.79:-1.79,y,.29,D,.45);C(i?1.79:-1.79,y,.15,A,.54);let a=u*13;line(i?1.79:-1.79,y,(i?1.79:-1.79)+.13*Math.cos(a),y+.13*Math.sin(a),K,.62)})}
+ else{B(0,2.02,4.5,.9,'#e1e5e5',.35,.5);B(0,1.66,3.8,.18,K,.66);C(1.78,2.14,.11,A,.7);arr(30,i=>B((i-15)*.078,y+.38,.028+i%3*.012,.34,K,.12,.03));B(0,y+1,2.85,.42,A,.12);L('TOTAL    ¥ 0',0,y+1,2.6,.34,K,.19)} }
+ if(id===60){panel(5,4);arr(4,i=>{let x=(i-1.5)*1.1;arr(5,j=>B(x,1.4-j*.3,.8,.055,S));C(x,-.65,.41,S,.03);C(x,-.65,.37,W,.1);L('✓',x,-.65,.62,.6,K,q>=.13+i*.22?.19:-1)});let x=-1.65,h=0;arr(4,i=>{let t=i*.22;h+=e(t+.04,t+.13)-e(t+.14,t+.2);if(i<3)x+=1.1*e(t+.16,t+.25)});let y=.7-1.08*h;B(x,y,.99,.42,A,.52,.5);B(x,y-.24,1,.1,K,.52);B(x,y+.48,.24,.6,D,.52,.28);C(x,y+.9,.35,K,.52,.42)}
+ if(id===61){panel(6.8,2.4);arr(4,i=>{let x=(i-1.5)*1.54,t=Math.min(1,q/(.42+i*.15)),v=t*(3+i*3);B(x,0,1.42,1.92,K,.08,.22);L(String(Math.floor(v+.5)%10),x,0,1.2,1.6*Math.max(.02,Math.abs(Math.cos(P*v))),W,.23);B(x,0,1.44,.035,D,.27);arr(2,j=>B(x+(j-.5)*1.32,0,.08,.19,S,.29))})}
+ if(id===62){panel(7,2);B(0,-.29,6.4,.66,K);arr(22,i=>B((i-10.5)*.284,-.29,.244,.5,q>(i===21?.9:i*.031)?A:D,.12));arr(23,i=>L(Math.floor(i*100/22)+'%',0,.44,1.65,.53,K,i===(q>.9?22:Math.min(21,Math.ceil(q/.031)))?.2:-1))}
+ if(id===63){C(0,0,2.38,S,-.3,.45);C(0,0,2.25,W,0);arr(51,i=>{let a=3.85-i*.091,r=i%5?1.98:1.81;line(r*Math.cos(a),r*Math.sin(a),2.13*Math.cos(a),2.13*Math.sin(a),i>40?A:K,.1,i%5?.018:.055)});L('MAX',0,-1.3,1,.35,K,.12);let a=3.7-4.45*e(.05,.59)+.17*e(.59,.76);line(0,0,2*Math.cos(a),2*Math.sin(a),K,.26,.09);C(0,0,.21,D,.32);arr(7,i=>{let t=e(.57,.8);line(1.54,-1,1.54+t*.64*Math.cos(i*2),-1+t*.77*Math.sin(i*2),D,.21,.018)})}
+ if(id===64){arr(9,i=>{let k=e(i*.087,i*.087+.15),x=.14*Math.sin(i*5),y=-1.94+i*.425+(1-k)*5;B(x,y,3.1,.4,K,i*.046,.92,.025*Math.sin(i));B(x,y,2.62,.22,i===8?A:W,.49+i*.046);B(x-.86,y,.5,.13,D,.56+i*.046)})}
+ if(id===65){panel(4.6,4.6);B(0,0,3.5,3.5,K,.02,.16);arr(2,j=>{let t=j?1-e(.46,.82):e(.08,.42),x=(j?1:-1)*t*5,y=t*3,z=.27+t;arr(12,i=>{let a=(i-5.5)*.24;for(let s of [-1,1]){B(x+a,y+s*1.44,.11,.43,S,z);B(x+s*1.44,y+a,.43,.11,S,z)}});B(x,y,2.72,2.72,D,z,.29,t*.5);B(x,y,2.15,2.15,j?A:S,z+.2,.09,t*.5);L(j?'NEW':'OLD',x,y,1.85,.63,K,z+.27)})}
+ if(id===66){panel(6,3.8);let a=2.42-1.7*e(.25,.65);arr(2,i=>{let x=i?1.59:-1.59;B(x,1,2.13,.84,(q>.45)===!!i?A:S,.05);L(i?'慢推':'快推',x,1,1.8,.6,K,.15)});B(0,-1,4,.26,K,.05);line(0,-1,2*Math.cos(a),-1+2*Math.sin(a),S,.37,.17);C(0,-1,.32,D,.39);C(2*Math.cos(a),-1+2*Math.sin(a),.34,K,.52,.45)}
+ if(id===67){B(0,-1.3,7,.85,D,-.22,.48);arr(14,i=>C((i-6.5)*.49,-1.31,.207,S,.08));let x=2.6*(e(.59,.9)+e(.02,.29)-1);B(x,-.64,1.84,.43,W,.08,.45);B(x,-.64,1.45,.21,q>.48?A:S,.35);for(let s of [-1,1])B(s*1.45,.56,.18,3.3,S,-.55,.24);B(0,2,3.3,.45,K);let y=1.36-1.54*(e(.3,.45)-e(.49,.6));B(0,y+.92,.36,1.8,S,-.29,.3);B(0,y,2.18,.46,A,.14,.72)}
+ if(id===68){panel(5.4,4.7);B(-.45,.55,3.83,3.06,D);B(-.45,-1.56,3.83,.93,K);arr(9,i=>{let x=-1.65+i%3*1.2,y=1.56-Math.floor(i/3)- (i===7?1.13*e(.34,.67):0);B(x,y,.9,.82,W,.23,.34);B(x,y,.83,.28,i===7?A:S,.45)});B(-.45,-1.03,3.83,.23,S,.58);let z=.31-.17*(e(.14,.29)-e(.31,.43));B(2,0,.92,.97,A,z,.33);L('买',2,0,.64,.61,K,z+.19)}
+ if(id===69){arr(5,i=>{let y=-.33-i*.28+(1.96-i*.23)*e(i*.135,i*.135+.3),z=i*.2-.65,x=(i%3-1)*1.37;B(0,y-1.13,5,2.26,i%2?S:W,z);B(x,y+.19,1.36,.49,A,z);L(['构图','节奏','情绪','分镜','光影'][i],x,y+.19,1.25,.39,K,z+.07)});B(0,-2.64,5.38,3.4,D,.49,.41);B(0,-1.58,2,.32,S,.8,.36)}
+ L(text,0,-2.72,4,.35,K,1.4);
+}
+function flat(g,id,t,s,c){g.save();g.fillStyle='#e0e5e5';g.fillRect(0,0,1280,720);g.translate(640,360);g.scale(108,108);g.beginPath();g.rect(-5,-2.49,10,5.5);g.clip();let items=[];bench(id,t/2400,s,c,(...a)=>items.push(a));for(let [k,x,y,w,h,col,z,d,r,v] of items.sort((a,b)=>a[6]-b[6])){if(z===-1)continue;g.save();g.translate(x,-y);g.rotate(-r);g.fillStyle=col;if(k==='t'){g.font='bold 100px sans-serif';g.textAlign='center';g.textBaseline='middle';g.scale(h/100,h/100);g.fillText(v,0,0,w*100/h)}else{g.beginPath();if(k==='c')g.arc(0,0,w/2,0,7);else g.roundRect(-w/2,-h/2,w,h,Math.min(.065,h/3,w/3));g.shadowColor='#10192244';g.shadowOffsetY=d*14;g.shadowBlur=d*19;g.fill()}g.restore()}g.restore()}
  function create(id,{text='YOUIZ',color='#e2ff58',image=null,seed=18}={}){
- if(!Number.isInteger(id)||!names[id-1])throw RangeError('Preset 01–58');
+ if(!Number.isInteger(id)||!names[id-1])throw RangeError('Preset 01–70');
  const T=api.THREE,root=new T.Group(),steps=[],cache=new Map(),owned=new Set(),{PI:p,cos,sin}=Math,tau=p*2;
  root.name=id+' / '+names[id-1];const ink='#12192b',silver='#aab5cc',ivory='#fff9ec',blue='#354ddd',red='#ff623b',aqua='#54deca',gold=color;
  const ease=(x,a=0,b=1)=>{let k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
@@ -84,9 +112,10 @@
  steps.push((u,q)=>{let push=ease(q,.23,.55),pull=ease(q,.1,.79);cass.position.set(solo?0:-.119,solo?0:id===36?.42-5.18*pull:-5.88+1.175*ease(q,0,.20833)+5.12*push,-.816);pointer.position.set(.59+3.51*(1-ease(q,0,.20833)),cass.position.y-.83,-.421);if(button){pointer.position.set(1.802+.63*(ease(q,.22,.34)+ease(q,.52,.64)),-.68,.34+.26*(1+cos((q-.02)*tau/.3)));pointer.rotation.z=.21}else pointer.visible=!solo&&id!==36&&id!==32&&q<.54;
  const focus=id===32?u:id===20?ease(q,.61,1):0;rig.rotation.set(-.5232*(1-focus),.09746*(1-focus),.41945*(1-focus),'ZYX');rig.position.set(-.644+.097*focus,2.125-2.815*focus+1.18*(1-ease(q,0,.20833)),19.437*focus);if(solo){rig.position.set(0,id===29?-.43:0,10.5);rig.rotation.set(-.42,.18,-.13)}if(button){rig.position.set(-2.44,.609,15.96);rig.rotation.set(-.25,.021,.043)}if(id===36)rig.position.y=1.88*pull;if(id===32)rig.position.y=2.125-2.815*focus});
  }
+ if(id>=59){let pool=[];steps.push((u,q)=>{let i=0;bench(id,q,text,color,(k,x,y,w,h,c,z,d,r,v)=>{let o=pool[i]??=(k==='t'?print(root,v,0,0,0,w,h,c):k==='c'?disc(root,0,0,0,w/2,d,c):box(root,0,0,0,w,h,d,c,Math.min(.06,h/3,w/3)));if(!o.userData.size)o.userData.size=[w,h];let [W,H]=o.userData.size;o.visible=z!==-1&&Math.abs(y)<3.15&&(id!==59||z>=.35||y<1.58);o.position.set(x,y,z);o.scale.set(w/W,h/H,1);o.rotation.z=r;if(k!=='t')o.material=mat(c);i++})})}
  const update=ms=>{let q=Math.min(1,Math.max(0,ms/2400));for(let fn of steps)fn(ease(q,.07,.91),q);return root};
- function dispose(){root.removeFromParent();let all=new Set([...owned,glass]);root.traverse(m=>{if(m.geometry)all.add(m.geometry);if(m.material)all.add(m.material)});all.forEach(x=>x.dispose())}
+ function dispose(){root.removeFromParent();let all=new Set([...owned,glass]);root.traverse(m=>{if(m.geometry)all.add(m.geometry);if(m.material)all.add(m.material)});for(let v of cache.values())if(v.isMaterial)all.add(v);all.forEach(x=>x.dispose())}
  update(0);return {cameraSpec:[20,29,30,31,32,35,36].includes(id)?{fov:23.1,distance:22.931}:null,root,update,dispose,duration:2400,id};
  }
- api.Youiz3D={version:'1.1',create,list:()=>names.map((name,i)=>({id:i+1,name}))};
+ api.Youiz3D={version:'1.2',cards,flat,create,list:()=>names.map((name,i)=>({id:i+1,name}))};
 })(globalThis);
