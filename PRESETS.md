@@ -1,6 +1,8 @@
-# Youiz3D 1.2
+# Youiz3D 1.3
 
-20、29、30、31、32、35、36 共用精细机械总成；若 clip.cameraSpec 非空，使用其 fov 和 distance，从 (0,0,distance) 看原点，近裁剪面 0.5。第 31 号在 500 ms 对应参考构图。第 32 号可通过 image 传入自有视频纹理。其余 51 项仍为 1.0 级别。 · Three.js r160
+59–70 使用独立机械总成，原二维 flat 保留。以 30 fps 抽取 816 帧，帧间变化只用于镜头节奏，不是相机标定。维持 2400ms 归一化循环；相机读取 cameraSpec，开启 renderer.shadowMap.enabled 和 PCFSoftShadowMap，使用柔和环境补光，主光已随 root 附带。
+
+20、29、30、31、32、35、36 共用精细机械总成；若 clip.cameraSpec 非空，使用其 fov 和 distance，从 (0,0,distance) 看原点，近裁剪面 0.5。第 31 号在 500 ms 对应参考构图。第 32 号可通过 image 传入自有视频纹理。其余 01–58 中的 51 项仍为 1.0 级别。 · Three.js r160
 01–70 号为实时程序化模型，不依赖网站控件，不含参考视频。加载 three.min.js 再加载 youiz3d.js，使用浏览器 CanvasTexture 字体。每项编号与动效菜单一一对应。打开 example.html 可独立切换。
 
 ```js
