@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Room tests</title><style>body{background:#16191f;color:white;margin:0}canvas{width:100%}pre{white-space:pre-wrap}</style><script src="three.min.js"></script><script src="space/glyphs.js"></script><script src="edit-room.js"></script><pre>testing</pre><canvas width="1280" height="720"></canvas><script>
+const report=document.querySelector('pre'), sheet=document.querySelector('canvas').getContext('2d'), c=document.createElement('canvas');c.width=640;c.height=360;const ctx=c.getContext('2d',{willReadFrequently:true});
+try{
+ const lib=YouizEditRoom, room=lib.create({width:640}),check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const capture=(id,t)=>{room.draw(ctx,id,t);const bytes=ctx.getImageData(0,0,640,360).data;let sig=0,hi=0,lo=255;for(let i=0;i<bytes.length;i+=32){hi=Math.max(hi,bytes[i]);lo=Math.min(lo,bytes[i]);sig=(Math.imul(sig,31)+bytes[i])|0}check(hi-lo>50,'blank '+id+' '+t);return sig};
+ const result={};let n=0;
+ for(const [id,ts] of [[71,[.58,2.81,3.85,4.95,6.6,7.55,8.62,9.76]],[72,[.93,1.58,3.4,5.68,7.2,8.15]],[73,[.71,3.87]]]){
+  let hashes=ts.map(t=>{const hash=capture(id,t);sheet.drawImage(c,n%4*320,Math.floor(n/4)*180,320,180);n++;return hash});
+  check(new Set(hashes).size===ts.length,'frozen '+id);check(capture(id,ts[0])===hashes[0],'seek '+id);result[id]=ts.length;
+ }
+ for(let j=0;j<3;j++){const arrival=6.33+.091*(2-j)+.94;let p=lib.pose(j,arrival);check(Math.abs(lib.pose(j,arrival-.1).x-960)>.01,'premature snap');check(Math.abs(p.x-960)<.01&&Math.abs(p.y-565)<.01,'card convergence');check(!lib.pose(j,1).front&&lib.pose(j,3).front,'flip')}
+ room.dispose();report.textContent='PASS '+JSON.stringify(result)+' / seek × 3 / card geometry × 3';
+}catch(e){report.textContent='FAIL '+e.stack}</script>
