@@ -1,0 +1,13 @@
+{
+  "name": "youiz-sequence-76-84",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test.cjs",
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "three": "0.160.1",
+    "esbuild": "0.25.12"
+  }
+}
