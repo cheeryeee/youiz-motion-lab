@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>74 · 接力测试</title>
+<style>body{background:#15181c;color:white;font:15px system-ui;margin:2vw}main{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}canvas{width:100%}pre{white-space:pre-wrap}</style>
+<h1>74 / 接力 · 同轨换主体</h1><pre>RUNNING</pre><main></main>
+<script src="three.min.js"></script><script src="handoff.js"></script><script>
+const out=document.querySelector('pre'),check=(v,s)=>{if(!v)throw Error(s)};
+try{
+ const T=THREE,rail=[],hashes=[],summary=[];
+ const custom=T=>{const m=new T.Mesh(new T.BoxGeometry(8,4,.7),new T.MeshStandardMaterial({color:0x437adb}));m.position.set(-4,1,6);return m};
+ for(const [n,subject] of ['reels','chip',custom].entries()){
+  const rig=YouizHandoff.create({subject,width:480}),w=rig.world;
+  const cv=document.createElement('canvas');cv.width=480;cv.height=270;const g=cv.getContext('2d',{willReadFrequently:true});
+  let gap=10;const pose=[];
+  for(let f=0;f<=270;f++){
+   const q=w.update(f),p=q.focus.clone().project(w.cam);
+   check(Math.hypot(p.x,p.y)<1e-6,'aim '+f);
+   if(f<=162)check(w.tray.position.distanceTo(w.tape.position)<1e-6,'release '+f);
+   if(f>=193&&f<=208)check(Math.abs(w.tape.position.y-w.palm.position.y-.72)<1e-5,'contact '+f);
+   if(f>=185){const b=new T.Box3().setFromObject(w.tape,true);gap=Math.min(gap,b.min.x-11.5695,15.6305-b.max.x,b.min.z-.305,.9825-b.max.z,w.deck.position.y+1.55-b.max.y)}
+   pose[f]=JSON.stringify([q.pos.toArray(),q.focus.toArray(),q.roll,w.tape.position.toArray(),w.tape.quaternion.toArray()]);
+   if(!n)rail.push(pose[f]);else check(rail[f]===pose[f],'drift '+f);
+  }
+  check(gap>.01,'fit '+gap);
+  function frame(f){rig.draw(g,f/30,'BUILD|SHIP','#f7763d');const data=g.getImageData(0,0,480,270).data;let v=0,lo=255,hi=0;for(let i=0;i<data.length;i+=4){v=Math.imul(v^data[i],16777619);lo=Math.min(lo,data[i]);hi=Math.max(hi,data[i])}check(hi-lo>20,'empty '+f);return v}
+  const frames=[0,40,80,86,122,133,137,148,161,170,178,196,208,215,224,237,260,269,270],seen=new Map();
+  for(const f of frames){seen.set(f,frame(f));if([80,148,178,208].includes(f)){const c=cv.cloneNode();c.getContext('2d').drawImage(cv,0,0);document.querySelector('main').append(c)}}
+  for(const f of frames.reverse())check(frame(f)===seen.get(f),'seek '+f);
+  hashes.push(seen.get(178));summary.push('轨迹 '+pose.length+' · 正反绘制 '+2*frames.length+' · 最小间隙 '+gap.toFixed(4));rig.dispose();
+ }
+ check(new Set(hashes).size===3,'unchanged payload');out.textContent='PASS · 3 subjects / 1 rail / 114 renders\n'+summary.join('\n');
+}catch(e){out.textContent='FAIL '+e.stack;throw e}
+</script></html>
